@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Prime10Phases from "@/components/sections/Prime10Phases";
+import GuideDownloadButton from "@/components/GuideDownloadButton";
 import SchemaScript from "@/components/SchemaScript";
 import FAQAccordion from "@/components/FAQAccordion";
 import { faqSchema, breadcrumbSchema, serviceSchema, prime10MethodologySchema, globalSchemaNodes } from "@/lib/schema";
@@ -142,16 +143,7 @@ export default function Prime10Page() {
                 priority
                 className="w-[60%] max-w-[340px] h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.45)]"
               />
-              <a
-                href="/descargas/guia-15-habilidades-prime-10.pdf"
-                download
-                className="inline-flex items-center gap-2.5 bg-white hover:bg-[#F5F7FB] text-primary font-heading font-semibold text-[15px] px-7 py-4 rounded-[10px] transition-colors"
-              >
-                <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4" />
-                </svg>
-                Descargar la guía gratis (PDF)
-              </a>
+              <GuideDownloadButton />
             </div>
           </div>
           <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-white/15">

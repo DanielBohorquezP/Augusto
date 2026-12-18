@@ -632,6 +632,7 @@ refresca el suyo solo al volver a rastrear el sitio (puede tardar semanas).
 
 ### APIs (`app/api/`)
 - `/api/contact/route.ts` — valida el formulario de contacto, aplica rate limit y guarda la fila en Google Sheets (opcional, `GOOGLE_SHEETS_CONTACT_WEBHOOK_URL`). El envío del correo por Web3Forms lo hace el navegador directamente desde `components/ContactForm.tsx` (no el servidor — su plan gratuito bloquea peticiones server-to-server, ver `docs/INTEGRACIONES.md`)
+- `/api/guide-download/route.ts` — formulario previo a la descarga de la guía PRIME-10 (`components/GuideDownloadButton.tsx`, modal en el hero de `/prime-10`). Campos: nombre, cargo, correo corporativo y empresa. Rechaza correos gratuitos (Gmail, Hotmail, Outlook, Yahoo, etc.; lista en `lib/email-domains.ts`) tanto en el navegador como en el servidor. Aplica rate limit y guarda la fila en la misma hoja de Sheets del contacto (servicio "Descarga guía PRIME-10", cargo en la columna `mensaje`). El correo a proyectos@augustoruiz.org lo envía el navegador por Web3Forms (misma access key que el contacto) y, al terminar, dispara la descarga del PDF. Evento GA4: `guide_download`. Nota: el PDF sigue en `public/descargas/`, por lo que la URL directa sigue siendo accesible (el formulario es una compuerta "blanda")
 - `/api/newsletter/route.ts` — maneja suscripciones al newsletter → agrega fila a Google Sheets (requiere `GOOGLE_SHEETS_WEBHOOK_URL`)
 - Pasos de configuración de ambos servicios en `docs/INTEGRACIONES.md`
 

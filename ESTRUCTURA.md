@@ -45,6 +45,7 @@ Stack: **Next.js 14 (App Router) + TypeScript + Tailwind CSS**
 | Botón flotante de WhatsApp | `components/WhatsAppButton.tsx` — montado en `app/layout.tsx` |
 | Formulario de contacto | `components/ContactForm.tsx` |
 | Formulario newsletter | `components/NewsletterForm.tsx` |
+| **Descarga de la guía PRIME-10 (modal con formulario previo)** | `components/GuideDownloadButton.tsx` (nombre, cargo, correo corporativo, empresa → correo a proyectos@augustoruiz.org). Lista de dominios gratuitos bloqueados: `lib/email-domains.ts` |
 | Navbar (menú) | `components/Navbar.tsx` |
 | Footer | `components/Footer.tsx` |
 | SEO global (title, description, keywords) | `app/layout.tsx` |
@@ -55,6 +56,7 @@ Stack: **Next.js 14 (App Router) + TypeScript + Tailwind CSS**
 | Foto de perfil | `public/profile-photo.jpg` — reemplazar con mismo nombre (optimizada, ~75 KB). Recortada el 2026-10-14 (864x1088) para quitar la marca de agua de Gemini; es la misma toma que el hero (`profile-photo-cutout.png`) y la que declara el schema `Person` |
 | Colores, fuentes, estilos globales | `tailwind.config.ts` + `app/globals.css` |
 | API formulario de contacto (→ Web3Forms) | `app/api/contact/route.ts` |
+| API descarga de la guía (valida correo corporativo + respaldo en Sheets) | `app/api/guide-download/route.ts` |
 | API newsletter (→ Google Sheets) | `app/api/newsletter/route.ts` |
 | **Guía de integraciones** (Sheets, Web3Forms, WhatsApp) | `docs/INTEGRACIONES.md` |
 | **Calendario de contenido del blog** | `docs/PLAN-CONTENIDO-BLOG.md` |
@@ -236,6 +238,7 @@ completa para páginas/posts nuevos: **`CONTEXTO-PROYECTO.md`, sección 8.1**.
 | `WhatsAppButton` | `components/WhatsAppButton.tsx` | Botón flotante — todas las páginas (via layout) |
 | `SchemaScript` | `components/SchemaScript.tsx` | Layout global — inyecta JSON-LD |
 | `ContactForm` | `components/ContactForm.tsx` | `app/contacto/page.tsx` |
+| `GuideDownloadButton` | `components/GuideDownloadButton.tsx` | `app/prime-10/page.tsx` (hero) |
 | `NewsletterForm` | `components/NewsletterForm.tsx` | Varias páginas |
 | `PostBody` | `components/PostBody.tsx` | Renderiza el cuerpo Markdown parseado (página individual del artículo) |
 | `BlogPostCard` | `components/BlogPostCard.tsx` | `/blog`, `/blog?categoria=slug` y `BlogPreviewSection` (homepage) — tarjeta de preview: título, imagen, extracto y botón "Leer más". Prop `headingLevel` (`h2` por defecto; el home usa `h3`) |
@@ -316,6 +319,7 @@ augusto-ruiz-org/
 │   ├── Footer.tsx              # Pie de página
 │   ├── WhatsAppButton.tsx      # Botón flotante de WhatsApp (todo el sitio)
 │   ├── ContactForm.tsx         # Formulario de contacto
+│   ├── GuideDownloadButton.tsx # Botón + modal de la guía PRIME-10 (correo corporativo)
 │   ├── NewsletterForm.tsx      # Formulario newsletter
 │   ├── SchemaScript.tsx        # Inyector de JSON-LD
 │   ├── PostBody.tsx            # Renderiza el cuerpo Markdown parseado de un post
